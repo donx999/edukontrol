@@ -1,0 +1,114 @@
+import React, { useState } from "react";
+
+export default function EduControl() {
+  const [userRole, setUserRole] = useState("");
+  const [userName, setUserName] = useState("");
+  const [selectedClass, setSelectedClass] = useState("");
+
+  const classes = ["5-A", "5-B", "6-A", "6-B"];
+  const subjects = ["Matematika", "Ingliz tili", "Fizika", "Biologiya"];
+  const students = ["Ali", "Vali", "Gulbahor", "Sardor"];
+
+  const handleRegister = () => {
+    alert(`${userRole} ${userName} sinf: ${selectedClass} ro'yxatdan o'tdi.`);
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-100 text-gray-800 p-6">
+      {/* Ro'yxatdan o'tish */}
+      <section className="max-w-md mx-auto bg-white p-6 rounded-2xl shadow mb-12">
+        <h2 className="text-2xl font-bold mb-4">Ro'yxatdan o'tish</h2>
+        <div className="mb-4">
+          <label className="block mb-1">Ism</label>
+          <input
+            type="text"
+            value={userName}
+            onChange={(e) => setUserName(e.target.value)}
+            className="w-full border px-3 py-2 rounded"
+          />
+        </div>
+        <div className="mb-4">
+          <label className="block mb-1">Rolni tanlang</label>
+          <select
+            value={userRole}
+            onChange={(e) => setUserRole(e.target.value)}
+            className="w-full border px-3 py-2 rounded"
+          >
+            <option value="">--Tanlang--</option>
+            <option value="O'quvchi">O'quvchi</option>
+            <option value="Ota-ona">Ota-ona</option>
+            <option value="O'qituvchi">O'qituvchi</option>
+          </select>
+        </div>
+        <div className="mb-4">
+          <label className="block mb-1">Sinfni tanlang</label>
+          <select
+            value={selectedClass}
+            onChange={(e) => setSelectedClass(e.target.value)}
+            className="w-full border px-3 py-2 rounded"
+          >
+            <option value="">--Tanlang--</option>
+            {classes.map((cls) => (
+              <option key={cls} value={cls}>{cls}</option>
+            ))}
+          </select>
+        </div>
+        <button onClick={handleRegister} className="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+          Ro'yxatdan o'tish
+        </button>
+      </section>
+
+      {/* Davomat va Darslar ro'yxati */}
+      {userRole && (
+        <section className="max-w-3xl mx-auto bg-white p-6 rounded-2xl shadow">
+          <h2 className="text-2xl font-bold mb-4">{userRole} paneli</h2>
+
+          {userRole === "O'quvchi" && (
+            <>
+              <h3 className="text-xl font-semibold mb-2">Davomat</h3>
+              <ul className="list-disc pl-6 mb-4">
+                {subjects.map((subj) => (
+                  <li key={subj}>{subj}: Keldi / Ketdi</li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          {userRole === "Ota-ona" && (
+            <>
+              <h3 className="text-xl font-semibold mb-2">Farzand davomati</h3>
+              <ul className="list-disc pl-6 mb-4">
+                {students.map((stu) => (
+                  <li key={stu}>{stu}: Keldi / Ketdi</li>
+                ))}
+              </ul>
+              <h3 className="text-xl font-semibold mb-2">Darslar ro'yxati</h3>
+              <ul className="list-disc pl-6">
+                {subjects.map((subj) => (
+                  <li key={subj}>{subj}</li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          {userRole === "O'qituvchi" && (
+            <>
+              <h3 className="text-xl font-semibold mb-2">O'quvchilar ro'yxati</h3>
+              <ul className="list-disc pl-6 mb-4">
+                {students.map((stu) => (
+                  <li key={stu}>{stu}</li>
+                ))}
+              </ul>
+              <h3 className="text-xl font-semibold mb-2">Darslar</h3>
+              <ul className="list-disc pl-6">
+                {subjects.map((subj) => (
+                  <li key={subj}>{subj}</li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+      )}
+    </div>
+  );
+}
